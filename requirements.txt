@@ -1,0 +1,7 @@
+streamlit
+agno
+groq
+google-genai
+e2b-code-interpreter
+pillow
+python-dotenv
