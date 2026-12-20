@@ -4,6 +4,18 @@ address = "localhost"
 [browser]
 gatherUsageStats = false
 
+[client]
+toolbarMode = "minimal"
+
 [theme]
 base = "light"
-primaryColor = "#257de0"
+primaryColor = "#00866f"
+backgroundColor = "#f3f6f5"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#14211d"
+borderColor = "#d5dedb"
+codeBackgroundColor = "#ffffff"
+showWidgetBorder = true
+baseRadius = "6px"
+font = "'Instrument Sans':https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap, sans-serif"
+codeFont = "'IBM Plex Mono':https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap, monospace"

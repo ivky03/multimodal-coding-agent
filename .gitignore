@@ -4,3 +4,6 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 data/
+# Copies that iCloud makes when a file changes quickly
+* 2
+* 2.*

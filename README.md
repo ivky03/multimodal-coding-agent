@@ -4,12 +4,16 @@ Give it a coding problem as text or as a screenshot. A team of AI agents reads i
 
 ![Solving a problem from an image](docs/solve.png)
 
+**[Watch the 32-second demo](docs/demo.mp4)** (no sound)
+
 ## What it does
 
 - **Solve:** text, an image, or both. Failed code goes back to the model with the real error, up to three times.
 - **Traces:** a timeline of every model call and code run, with inputs, outputs, tokens, latency and cost.
 - **Costs:** estimated cost by model, by step and by day, plus the cost per 1,000 runs.
 - **Evals:** compares models on eight problems, graded by hidden tests.
+
+![The trace of one run](docs/traces.png)
 
 ![Cost analysis](docs/costs.png)
 
@@ -29,6 +33,7 @@ flowchart LR
 | File | Job |
 |---|---|
 | `app.py` | Streamlit pages |
+| `coding_agent/ui.py`, `.streamlit/config.toml` | Styles and theme |
 | `coding_agent/pipeline.py` | The agents, their prompts and the repair loop |
 | `coding_agent/llm.py` | All model calls: retries, token counts, errors |
 | `coding_agent/sandbox.py` | Runs generated code in Docker or E2B |

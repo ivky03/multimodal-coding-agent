@@ -2,6 +2,7 @@
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from coding_agent import ui
 from coding_agent.evals import CASES, run_evals
 from coding_agent.llm import LLMError
 from coding_agent.sandbox import DockerSandbox
@@ -19,7 +20,7 @@ def app(tmp_path, monkeypatch):
 
 def open_page(app, page):
     app.run()
-    app.sidebar.radio[0].set_value(page).run()
+    app.button(key=f"nav_{page}").click().run()
     assert not app.exception
     return app
 
@@ -38,4 +39,16 @@ def test_missing_setup_is_explained(app):
 def test_pages_with_data(app, page, tmp_path, runner, fake_llm):
     llm = fake_llm("```python\ndef trap(h): return 0\n```", LLMError("rate limit"))
     run_evals(TraceStore(tmp_path / "t.db"), llm, runner, ["a", "b"], [c for c in CASES if c["id"] == "rain_water"])
-    assert open_page(app, page).dataframe
+    shown = " ".join(h.proto.body for h in open_page(app, page).get("html"))
+    assert "Nothing" not in shown and "No " not in shown.split("</style>")[-1]
+    assert {"Traces": "Trapped rain water", "Costs": "Write code", "Evals": "Not graded"}[page] in shown
+
+
+def test_html_helpers_escape_their_input():
+    assert "<script>" not in ui.table(["<script>"], [["<script>", ui.bar(1, 2, "<script>")]]) + ui.verdict("<script>", True)
+
+
+def test_example_fills_the_problem_box(app):
+    open_page(app, "Solve")
+    next(b for b in app.button if b.label == "Solve a Sudoku board").click().run()
+    assert not app.exception and "Sudoku" in app.text_area[0].value
