@@ -1,7 +1,8 @@
-streamlit
-agno
-groq
-google-genai
-e2b-code-interpreter
-pillow
-python-dotenv
+streamlit>=1.50,<2
+groq>=1.0,<2
+google-genai>=2.0,<4
+e2b-code-interpreter>=2.0,<3
+pandas>=2.2,<4
+altair>=5.5,<7
+pillow>=11
+python-dotenv>=1.0
